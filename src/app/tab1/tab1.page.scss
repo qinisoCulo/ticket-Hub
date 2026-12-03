@@ -1,0 +1,189 @@
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: 0.2s ease;
+  text-align: center;
+}
+
+.category-card ion-icon {
+  font-size: 40px;
+  color: #8e44ad; // Customize per category if desired
+  margin-bottom: 8px;
+}
+
+.category-card p {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.category-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hero-slider {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  swiper-slide {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .slide-card {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 12px;
+  }
+
+  .slide-text {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+
+    h2 {
+      font-size: 18px;
+      color: #fff;
+      margin: 0 0 4px 0;
+    }
+
+    p {
+      font-size: 14px;
+      color: #ccc;
+      margin: 0;
+    }
+  }
+}
+.vibe-quiz {
+  h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 16px;
+  }
+
+  .quiz-card {
+    margin-bottom: 16px;
+
+    ion-card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    ion-button {
+      margin-top: 8px;
+    }
+  }
+
+  ion-button:last-child {
+    margin-top: 24px;
+  }
+}
+
+.trending-cities {
+  h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  ion-slides {
+    height: auto;
+    padding-bottom: 10px;
+  }
+
+  .city-card {
+    width: 240px; // 👈 Forces horizontal layout
+    margin-right: 12px;
+
+    img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    ion-card-header {
+      padding-bottom: 4px;
+    }
+
+    ion-card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .vibe-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .vibe-chip {
+      font-size: 14px;
+    }
+  }
+}
+
+
+.trending-cities {
+  h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  .city-swiper {
+    height: auto;
+    padding-bottom: 10px;
+  }
+
+  .city-slide {
+    width: 240px; // controls slide width
+    margin-right: 12px;
+  }
+
+  .city-card {
+    width: 100%; // fill the swiper-slide width
+    img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    ion-card-header {
+      padding-bottom: 4px;
+    }
+    ion-card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .vibe-meter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .vibe-chip {
+      font-size: 14px;
+    }
+  }
+}
+

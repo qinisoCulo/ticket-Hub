@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+
+  <ion-toolbar>
+    <ion-title>
+      <ion-icon name="ticket-outline"></ion-icon>
+      tickethub
+    </ion-title>
+      <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-list class="ticket-list">
+    <!-- Ticket Item -->
+    <ion-item class="ticket-item">
+      <ion-icon name="ticket-outline" slot="start"></ion-icon>
+      <ion-label>
+        <h2>VIP Ticket</h2>
+        <p>Access to all areas • R99</p>
+      </ion-label>
+      <ion-badge color="success">Available</ion-badge>
+    </ion-item>
+
+    <!-- Ticket Item -->
+    <ion-item class="ticket-item">
+      <ion-icon name="ticket-outline" slot="start"></ion-icon>
+      <ion-label>
+        <h2>Standard Ticket</h2>
+        <p>General Admission • R49</p>
+      </ion-label>
+      <ion-badge color="medium">Few Left</ion-badge>
+    </ion-item>
+
+    <!-- Ticket Item -->
+    <ion-item class="ticket-item">
+      <ion-icon name="ticket-outline" slot="start"></ion-icon>
+      <ion-label>
+        <h2>Student Pass</h2>
+        <p>Discounted • R25</p>
+      </ion-label>
+      <ion-badge color="warning">Limited</ion-badge>
+    </ion-item>
+  </ion-list>
+</ion-content>
+

@@ -1,0 +1,206 @@
+<ion-header [translucent]="true">
+
+  <ion-toolbar>
+    <ion-title>
+      <ion-icon name="ticket-outline"></ion-icon>
+      tickethub
+    </ion-title>
+      <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button>
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+ <!-- 🔹 Section 1: Hero Banner with Swiper -->
+<div class="hero-banner-section">
+
+  <!-- Location + Weather -->
+  <div class="location-bar">
+    <ion-icon name="location-outline"></ion-icon>
+    <span>Ulundi • 22°C</span>
+  </div>
+
+  <!-- Search bar -->
+  <ion-searchbar
+    placeholder="Search by artist, city, or event..."
+    show-clear-button="focus">
+  </ion-searchbar>
+
+  <!-- Swiper Slider -->
+ <swiper-container
+  autoplay="true"
+  loop="true"
+  pagination="true"
+  class="hero-slider">
+  
+  <swiper-slide>
+    <div class="slide-card" style="background-image: url('assets/event1.jpg')">
+      <div class="slide-text">
+        <h2>Summer Beats Festival</h2>
+        <p>Cape Town • July 5</p>
+      </div>
+    </div>
+  </swiper-slide>
+  
+  <swiper-slide>
+    <div class="slide-card" style="background-image: url('assets/event2.jpeg')">
+      <div class="slide-text">
+        <h2>Theatre Night Gala</h2>
+        <p>Durban • July 12</p>
+      </div>
+    </div>
+  </swiper-slide>
+  
+  <swiper-slide>
+    <div class="slide-card" style="background-image: url('assets/event3.jpg')">
+      <div class="slide-text">
+        <h2>Stand‑up Comedy Live</h2>
+        <p>Johannesburg • July 20</p>
+      </div>
+    </div>
+  </swiper-slide>
+
+</swiper-container>
+
+</div>
+
+
+    <h3>categories</h3>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <div class="category-card">
+          <ion-icon name="musical-notes-outline"></ion-icon>
+          <p>Music</p>
+        </div>
+      </ion-col>
+
+      <ion-col size="6">
+        <div class="category-card">
+          <ion-icon name="color-palette-outline"></ion-icon>
+          <p>Theater</p>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="6">
+        <div class="category-card">
+          <ion-icon name="happy-outline"></ion-icon>
+          <p>Comedy</p>
+        </div>
+      </ion-col>
+
+      <ion-col size="6">
+        <div class="category-card">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <p>Festival</p>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+  <ion-col size="6">
+    <div class="category-card">
+      <ion-icon name="football-outline"></ion-icon>
+      <p>Sports</p>
+    </div>
+  </ion-col>
+
+  <ion-col size="6">
+    <div class="category-card">
+      <ion-icon name="school-outline"></ion-icon>
+      <p>Workshops</p>
+    </div>
+  </ion-col>
+</ion-row>
+
+<ion-row>
+  <ion-col size="6">
+    <div class="category-card">
+      <ion-icon name="images-outline"></ion-icon>
+      <p>Exhibitions</p>
+    </div>
+  </ion-col>
+
+  <ion-col size="6">
+    <div class="category-card">
+      <ion-icon name="people-outline"></ion-icon>
+      <p>Networking</p>
+    </div>
+  </ion-col>
+</ion-row>
+</ion-grid>
+<!-- What's Your Vibe? Quiz Section -->
+<div class="vibe-quiz ion-padding">
+  <ion-text color="dark">
+    <h2 class="ion-text-center">What’s Your Vibe?</h2>
+  </ion-text>
+
+  <ion-card *ngFor="let question of quizQuestions; let i = index" class="quiz-card">
+    <ion-card-header>
+      <ion-card-title>{{ question.question }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button
+        *ngFor="let option of question.options"
+        expand="block"
+        fill="{{ isSelected(i, option) ? 'solid' : 'outline' }}"
+        color="{{ isSelected(i, option) ? 'primary' : 'medium' }}"
+        (click)="selectAnswer(i, option)">
+        {{ option }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" color="success" (click)="saveVibe()">
+    Save My Vibe
+  </ion-button>
+</div>
+<!-- trending cities -->
+
+<div class="trending-cities ion-padding">
+  <ion-text color="dark">
+    <h2 class="ion-text-start">Trending Cities</h2>
+  </ion-text>
+
+  <swiper-container
+    [slides-per-view]="'auto'"
+    autoplay="true"
+    loop="true"
+      [slides-per-view]="'auto'"
+  [space-between]="12"
+    [space-between]="12"
+    class="city-swiper">
+    <swiper-slide *ngFor="let city of cities" class="city-slide">
+      <ion-card class="city-card">
+        <img [src]="city.media" alt="{{ city.name }}" />
+
+        <ion-card-header>
+          <ion-card-title>📍 {{ city.name }}</ion-card-title>
+          <ion-card-subtitle>{{ city.topEvent }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="vibe-meter">
+            <ion-text color="medium">Vibe:</ion-text>
+            <ion-chip color="light" class="vibe-chip">
+              <ion-label>{{ city.vibe }}</ion-label>
+              <ion-icon *ngIf="city.vibe === 'Lit 🔥'" name="flame" color="danger"></ion-icon>
+              <ion-icon *ngIf="city.vibe === 'Calm'" name="leaf" color="success"></ion-icon>
+            </ion-chip>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </swiper-slide>
+  </swiper-container>
+</div>
+
+</ion-content>
+
